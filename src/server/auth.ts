@@ -82,6 +82,9 @@ export async function createBetterAuth(config: CreateAuthConfig) {
         httpOnly: true,
         sameSite: "lax",
       },
+      ipAddress: {
+        ipAddressHeaders: ["x-forwarded-for", "x-real-ip", "cf-connecting-ip"],
+      },
     },
     logger: {
       disabled: process.env.NODE_ENV === "test",
